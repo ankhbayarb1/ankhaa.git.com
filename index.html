@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Ankhbayar 💖 Бадамханд</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 1s ease;
+    }
+
+    body.love-mode {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    }
+
+    .card {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      font-weight: normal;
+      color: #555;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      margin-right: 20px;
+    }
+
+    #noBtn {
+      background-color: #ddd;
+      position: absolute;
+    }
+
+    /* Hidden love text */
+    .love-text {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 38px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: all 0.8s ease;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .love-text.show {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Бадамханд 💕</h1>
+    <h2>Ankhbayar-ийн валентин болох уу?</h2>
+    <button id="yesBtn">Тийм</button>
+    <button id="noBtn">Үгүй</button>
+  </div>
+
+  <div class="love-text" id="loveText">
+    Үргэлж миний валентин байгаарай,<br>Бадамханд 💖
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const loveText = document.getElementById("loveText");
+
+    // Үгүй зугтана
+    noBtn.addEventListener("mouseenter", () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Тийм дарахад
+    yesBtn.addEventListener("click", () => {
+      document.body.classList.add("love-mode"); // background солих
+      loveText.classList.add("show");           // текст гаргах
+    });
+  </script>
+
+</body>
+</html>
